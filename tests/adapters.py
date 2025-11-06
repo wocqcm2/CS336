@@ -559,8 +559,9 @@ def get_tokenizer(
     Returns:
         A BPE tokenizer that uses the provided vocab, merges, and special tokens.
     """
-    raise NotImplementedError
-
+    from cs336_basics.tokenizer import Tokenizer
+    return Tokenizer(vocab, merges, special_tokens) 
+    
 
 def run_train_bpe(
     input_path: str | os.PathLike,
@@ -589,4 +590,13 @@ def run_train_bpe(
                 representing that <token1> was merged with <token2>.
                 Merges are ordered by order of creation.
     """
-    raise NotImplementedError
+    from cs336_basics.bpe_trainer import train_bpe
+    
+    # 调用你的BPE训练实现
+    vocab, merges = train_bpe(
+        input_path=str(input_path),
+        vocab_size=vocab_size,  
+        special_tokens=special_tokens
+    )
+    
+    return vocab, merges
